@@ -1,0 +1,401 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* SAS Capstone Project */
+5          /* Importing the Datasets */
+6          %let path =.;
+7
+8          /* orders.csv: a 36-row sample of the file, read with the same columns */
+9          data orders;
+10         	infile datalines dsd dlm=',';
+11         	informat Order_Date Delivery_Date date9. Customer_Dob yymmdd10.;
+12         	format Order_Date Delivery_Date date9. Customer_Dob yymmdd10.;
+13         	length Product_Line $ 20 Product_Category $ 30 Customer_Country $ 2 Customer_Continent $ 20;
+14         	input Order_ID Order_Date Delivery_Date Order_Type Product_ID Product_Line $
+15         		Product_Category $ Quantity Retail_Price Cost_Price Customer_Country $
+16         		Customer_Continent $ Customer_Dob;
+17         datalines;
+54         ;
+55         run;
+
+NOTE: The data set WORK.ORDERS has 36 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57         proc print data=orders(obs=10);
+58         run;
+
+NOTE: There were 10 observations read from the data set WORK.ORDERS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         proc contents data=orders;
+61         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63         /* country_lookup.xlsx (Countries sheet): rows for the countries in the sample */
+64         libname cntry ".";
+NOTE: Libref CNTRY was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c0345030be744f47b368000a16ee0552
+65
+66         data cntry.countries;
+67         	infile datalines dsd dlm=',';
+68         	length Country_Key $ 2 Country_Name $ 40;
+69         	input Country_Key $ Lat Lon Country_Name $;
+70         datalines;
+81         ;
+82         run;
+
+NOTE: The data set CNTRY.COUNTRIES has 10 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+83
+84         proc print data=cntry.countries(obs=10);
+85         run;
+
+NOTE: There were 10 observations read from the data set CNTRY.COUNTRIES.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86
+87         proc contents data=cntry.countries;
+88         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         /* Validating the data */
+91         proc freq data=cntry.countries order=freq;
+92         	tables country_key country_name;
+93
+94         proc print data=cntry.countries;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95         	where country_key in ('AG', 'CF', 'GB', 'US');
+96         	var country_key country_name;
+97
+98         proc sort data=cntry.countries out=country_clean dupout=dups nodupkey;
+
+NOTE: There were 4 observations read from the data set CNTRY.COUNTRIES.
+      WHERE country_key in ('AG', 'CF', 'GB', 'US');
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99         	by country_key;
+100
+101        	/* Cleaning datasets */
+102        	/* Orders Frequency Analysis:  */
+103        /* Find out and put your analysis in excel sheet */
+104        ods pdf file="&path/Anomalies.pdf";
+105
+106        proc print data=orders;
+NOTE: There were 10 observations read from the data set CNTRY.COUNTRIES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.COUNTRY_CLEAN has 10 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+107        	title 'Orders with invalid date';
+108        	where order_date > delivery_date;
+109        run;
+NOTE: No observations were selected from data set WORK.ORDERS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110
+111        proc freq data=orders;
+112        	title 'Invalid order type';
+113        	table order_type;
+114
+115        proc freq data=orders;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116        	title 'Invalid case of the country key';
+117        	table Customer_Country;
+118        	ods pdf close;
+119
+120        proc freq data=orders;
+NOTE: ODS PDF: rendering images at 150 DPI.
+NOTE: ODS PDF: wrote report to /tmp/work/r_c0345030be744f47b368000a16ee0552/Anomalies.pdf.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121        	table Customer_Continent;
+122
+123        proc means data=orders;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124        	var quantity retail_price cost_price;
+125
+126        proc print data=orders;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+127        	where quantity < 0;
+128
+129        /* Solving the Issues: */
+130        /* Solving Delivery date issue */
+131        data data orders_clean1;
+
+NOTE: There were 2 observations read from the data set WORK.ORDERS.
+      WHERE quantity<0;
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132        	set orders;
+133        	where delivery_date >=order_date;
+134        run;
+
+NOTE: There were 36 observations read from the data set WORK.ORDERS.
+      WHERE delivery_date>=order_date;
+NOTE: The data set WORK.DATA has 36 observations and 13 variables.
+NOTE: The data set WORK.ORDERS_CLEAN1 has 36 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+135
+136        proc print data=orders_clean1;
+137        	where order_date > delivery_date;
+138
+139        /* Solving Order Type Issue */
+140        data orders_clean2(drop=order_type);
+NOTE: No observations were selected from data set WORK.ORDERS_CLEAN1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+141        	set orders_clean1;
+142        	length Order_type_det $10;
+143
+144        	select(order_type);
+145        		when (1) Order_type_det='Retail';
+146        		when (2) Order_type_det='Phone';
+147        		when (3) Order_type_det='Internet';
+148        		otherwise Order_type_det='Invalid';
+149        	end;
+150        run;
+
+NOTE: There were 36 observations read from the data set WORK.ORDERS_CLEAN1.
+NOTE: The data set WORK.ORDERS_CLEAN2 has 36 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+151
+152        proc freq data=orders_clean2;
+153        	table Order_type_det;
+154
+155        /*Solving Country key case issue */
+156        data orders_clean3;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+157        	set orders_clean2;
+158        	Customer_Country=upcase(Customer_Country);
+159        run;
+
+NOTE: There were 36 observations read from the data set WORK.ORDERS_CLEAN2.
+NOTE: The data set WORK.ORDERS_CLEAN3 has 36 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+160
+161        proc freq data=orders_clean3;
+162        	table customer_country;
+163
+164        data orders_clean4;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+165        	set orders_clean3;
+166
+167        	if quantity < 0 then
+168        		quantity=0;
+169        run;
+
+NOTE: There were 36 observations read from the data set WORK.ORDERS_CLEAN3.
+NOTE: The data set WORK.ORDERS_CLEAN4 has 36 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+170
+171        /* Creating Age Group */
+172        proc format;
+173        	value AgeGroup LOW-18='<=18' 19-25='BW 19 and 25' 26-40='BW 26 and 40'
+174        		41 - 60='BW 41-60' 61-HIGH='>=61' other='Unknown';
+175
+176        /* Creating Shipping Days, Profit, Age Group to Use it in problem later */
+177        data orders_clean5(drop=age customer_dob retail_price cost_price quantity);
+NOTE: Format AGEGROUP has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+178        	set orders_clean4;
+179        	profit=(retail_price - cost_price) * quantity;
+180        	shipping_days=intck('day', Order_Date, Delivery_Date);
+181        	age=intck('year', Customer_Dob, today());
+182        	age_group=put(age, AgeGroup.);
+183        run;
+
+NOTE: There were 36 observations read from the data set WORK.ORDERS_CLEAN4.
+NOTE: The data set WORK.ORDERS_CLEAN5 has 36 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+184
+185        proc sort data=country_clean;
+186        	by country_key;
+187
+188        proc sort data=orders_clean5;
+NOTE: There were 10 observations read from the data set WORK.COUNTRY_CLEAN.
+NOTE: The data set WORK.COUNTRY_CLEAN has 10 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+189        	by customer_country;
+190
+191        /* Merging the datasets */
+192        data final_clean(drop=lat lon);
+NOTE: There were 36 observations read from the data set WORK.ORDERS_CLEAN5.
+NOTE: The data set WORK.ORDERS_CLEAN5 has 36 observations and 12 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+193        	merge country_clean(in=in1 rename=(country_key=customer_country))
+194        		orders_clean5(in=in2);
+195        	by customer_country;
+196
+197        	if in1=1 and in2=1;
+198        run;
+
+NOTE: There were 10 observations read from the data set WORK.COUNTRY_CLEAN.
+NOTE: There were 36 observations read from the data set WORK.ORDERS_CLEAN5.
+NOTE: The data set WORK.FINAL_CLEAN has 36 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+199
+200        /* Which months have the highest and lowest total number of orders? */
+201        proc freq data=final_clean order=freq;
+202        	table order_date/nocum;
+203        	format order_date monname.;
+204
+205        /* How many orders are distributed by each continent? */
+206        proc freq data=final_clean order=freq;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+207        	table Customer_Continent/nocum;
+208
+209        /* Within each continent how many orders were placed via retail, internet or phone? */
+210        proc freq data=final_clean order=freq;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+211        	table Customer_Continent*Order_type_det/norow nocol nopercent;
+212
+213        	/* Ship Days Summary:  */
+214        /* How Many days on average does it take for an order to be delivered? */
+215        proc means data=final_clean mean maxdec=2;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+216        	var shipping_days;
+217        	where shipping_days > 0;
+218
+219        /* Are there any countries where shipment takes longer? */
+220        proc means data=final_clean mean maxdec=2;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+221        	var shipping_days;
+222        	class country_name;
+223        	where shipping_days > 0;
+224
+225        	/* Profit Analysis by Customer Age:  */
+226        /* Which customer age group produces the highest median profit per order  */
+227        proc means data=final_clean median maxdec=2 noprint nway;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+228        	var profit;
+229        	class age_group;
+230        	output out=profit_summ median=medprof;
+NOTE: The data set WORK.PROFIT_SUMM has 4 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

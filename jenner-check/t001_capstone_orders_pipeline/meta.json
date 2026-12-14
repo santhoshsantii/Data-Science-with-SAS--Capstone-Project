@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_capstone_orders_pipeline",
+  "source_file": "Data Science with SAS--Capstone Project.sas",
+  "source_blob_sha": "2173fa640e3d2ec2fc7f1c086d4b7dfdabb9bf73",
+  "source_commit": "679359182a5908f4a7cd29f5ccd405ba799b3030",
+  "notes": "Full capstone script (orders cleaning, merge with country lookup, frequency/means summaries). Data: 36-row sample of orders.csv and the matching rows of the Countries sheet as inline datalines in place of PROC IMPORT / XLSX libname; path macro set to '.'. Analysis steps unchanged. age_group uses today(), so only row counts are pinned."
+}

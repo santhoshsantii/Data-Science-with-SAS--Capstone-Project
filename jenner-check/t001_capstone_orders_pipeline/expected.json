@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-14T19:57:46.616033Z",
+  "_captured_run_id": "r_c0345030be744f47b368000a16ee0552",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.ORDERS has 36 observations and 13 variables.",
+    "NOTE: The data set CNTRY.COUNTRIES has 10 observations and 4 variables.",
+    "NOTE: The data set WORK.FINAL_CLEAN has 36 observations and 13 variables.",
+    "NOTE: The data set WORK.PROFIT_SUMM has 4 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

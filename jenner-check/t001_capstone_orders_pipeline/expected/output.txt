@@ -1,0 +1,347 @@
+                                                   The Jenner System               19:57 Monday, December 14, 2026     1
+
+                  Order_    Delivery_     Customer_                                                   Customer_
+        Obs         Date       Date             Dob    Product_Line       Product_Category             Country
+
+          1    31DEC2018    01JAN2019    1999-12-15    Sports             Assorted Sports Articles       fr
+          2    31DEC2018    31DEC2018    1966-06-14    Sports             Assorted Sports Articles       be
+          3    31DEC2018    31DEC2018    1967-03-28    Clothes & Shoes    Clothes                        au
+          4    30DEC2018    31DEC2018    1971-04-14    Clothes & Shoes    Clothes                        be
+          5    31DEC2018    31DEC2018    1975-08-04    Clothes & Shoes    Clothes                        IT
+          6    31DEC2018    31DEC2018    1980-07-09    Sports             Golf                           GB
+          7    31DEC2018    05JAN2019    1980-02-11    Sports             Racket Sports                  DE
+          8    31DEC2018    31DEC2018    1995-04-23    Sports             Running - Jogging              IT
+          9    29DEC2018    29DEC2018    1965-08-01    Children           Children Sports                BE
+         10    17JUL2018    22JUL2018    1965-03-26    Clothes & Shoes    Clothes                        GB
+
+               Customer_                          Order_                                Retail_    Cost_
+        Obs    Continent             Order_ID      Type      Product_ID     Quantity     Price     Price
+
+          1    Europe               1244334691       2      240100000000        2         29.20     12.4
+          2    Europe               1244333347       1      240100000000        2        363.00    155.7
+          3    Australia/Pacific    1244333154       1      220100000000        2        121.40     60.9
+          4    Europe               1244325186       2      220101000000        2         16.80      7.6
+          5    Europe               1244335565      99      220101000000        2         23.00      7.5
+          6    Europe               1244335244      99      240200000000        2        122.00     59.9
+          7    Europe               1244333558      99      240400000000        2         93.00     40.9
+          8    Europe               1244336156       1      240500000000       -1        117.80     52.2
+          9    Europe               1244319311       1      210201000000       -1         55.98     48.1
+         10    Europe               1242825854       2      220101000000        2         38.80     17.6
+
+                                                   The Jenner System               19:57 Monday, December 14, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.ORDERS            Observations          36
+                         Member Type          DATA                   Variables             13
+                         Engine               PARQUET                Indexes               0
+                         Created              12/14/2026 19:57:34    Observation Length    144
+                         Last Modified        12/14/2026 19:57:34    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  16384
+Max Obs per Page    113
+Filename            /tmp/work/r_c0345030be744f47b368000a16ee0552/work/b130c45a-2d59-4b6c-9cdd-c9be187ef68f/orders.parque
+                    t
+Release Created     1.5.141
+Host Created        LINUX
+Inode Number        3704755
+Access Permission   rw-r--r--
+File Size (bytes)   11198
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                            #    Variable              Type    Len    Format       Informat
+
+                           13    Cost_Price            Num       8
+                            7    Customer_Continent    Char     20
+                            6    Customer_Country      Char      2
+                            3    Customer_Dob          Num       8    YYMMDD10.    YYMMDD10.
+                            2    Delivery_Date         Num       8    DATE9.       DATE9.
+                            1    Order_Date            Num       8    DATE9.       DATE9.
+                            8    Order_ID              Num       8
+                            9    Order_Type            Num       8
+                            5    Product_Category      Char     30
+                           10    Product_ID            Num       8
+                            4    Product_Line          Char     20
+                           11    Quantity              Num       8
+                           12    Retail_Price          Num       8
+
+                                                   The Jenner System               19:57 Monday, December 14, 2026     3
+
+                                  Country_
+                           Obs      Key       Country_Name                   Lat          Lon
+
+                             1       AG       Antigua/Barbuda              17.0608    -61.796
+                             2       AU       Australia                   -25.2744    133.775
+                             3       BE       Belgium                      50.5039      4.470
+                             4       CF       Central African Republic      6.6111     20.939
+                             5       DE       Germany                      51.1657     10.452
+                             6       ES       Spain                        40.4637     -3.749
+                             7       FR       France                       46.2276      2.214
+                             8       GB       Great Britain                55.3781     -3.436
+                             9       IT       Italy                        41.8719     12.567
+                            10       US       United States of America     37.0902    -95.713
+
+                                                   The Jenner System               19:57 Monday, December 14, 2026     4
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        CNTRY.COUNTRIES        Observations          10
+                          Member Type          DATA                   Variables             4
+                          Engine               PARQUET                Indexes               0
+                          Created              12/14/2026 19:57:34    Observation Length    64
+                          Last Modified        12/14/2026 19:57:34    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+                                       Data Set Page Size  8192
+                                       Max Obs per Page    127
+                                       Filename            ././countries.parquet
+                                       Release Created     1.5.141
+                                       Host Created        LINUX
+                                       Inode Number        3704760
+                                       Access Permission   rw-r--r--
+                                       File Size (bytes)   3670
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable        Type    Len
+
+                                            1    Country_Key     Char      2
+                                            2    Country_Name    Char     40
+                                            3    Lat             Num       8
+                                            4    Lon             Num       8
+
+                                                   The Jenner System               19:57 Monday, December 14, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            Country_Key    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            AG                    1       10.00             1        10.00
+                            AU                    1       10.00             2        20.00
+                            BE                    1       10.00             3        30.00
+                            CF                    1       10.00             4        40.00
+                            DE                    1       10.00             5        50.00
+                            ES                    1       10.00             6        60.00
+                            FR                    1       10.00             7        70.00
+                            GB                    1       10.00             8        80.00
+                            IT                    1       10.00             9        90.00
+                            US                    1       10.00            10       100.00
+
+                                                                          Cumulative    Cumulative
+                     Country_Name                Frequency     Percent     Frequency      Percent
+                     -----------------------------------------------------------------------------
+                     Antigua/Barbuda                    1       10.00             1        10.00
+                     Australia                          1       10.00             2        20.00
+                     Belgium                            1       10.00             3        30.00
+                     Central African Republic           1       10.00             4        40.00
+                     France                             1       10.00             5        50.00
+                     Germany                            1       10.00             6        60.00
+                     Great Britain                      1       10.00             7        70.00
+                     Italy                              1       10.00             8        80.00
+                     Spain                              1       10.00             9        90.00
+                     United States of America           1       10.00            10       100.00
+                                                   The Jenner System               19:57 Monday, December 14, 2026     6
+
+                                             Country_
+                                      Obs      Key       Country_Name
+
+                                        1       AG       Antigua/Barbuda
+                                        4       CF       Central African Republic
+                                        8       GB       Great Britain
+                                       10       US       United States of America
+
+                                                   Invalid order type              19:57 Monday, December 14, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Order_Type    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                                     1          26       72.22            26        72.22
+                                     2           6       16.67            32        88.89
+                                     3           1        2.78            33        91.67
+                                    99           3        8.33            36       100.00
+                                            Invalid case of the country key        19:57 Monday, December 14, 2026     8
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                         Customer_Country    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         AU                         3        8.33             3         8.33
+                         BE                         3        8.33             6        16.67
+                         DE                         3        8.33             9        25.00
+                         ES                         1        2.78            10        27.78
+                         FR                         2        5.56            12        33.33
+                         GB                         6       16.67            18        50.00
+                         IT                         6       16.67            24        66.67
+                         US                         8       22.22            32        88.89
+                         au                         1        2.78            33        91.67
+                         be                         2        5.56            35        97.22
+                         fr                         1        2.78            36       100.00
+                                            Invalid case of the country key        19:57 Monday, December 14, 2026     9
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                        Customer_Continent    Frequency     Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        Australia/Pacific            4       11.11             4        11.11
+                        Europe                      24       66.67            28        77.78
+                        North America                8       22.22            36       100.00
+                                            Invalid case of the country key        19:57 Monday, December 14, 2026    10
+
+                                                  The MEANS Procedure
+
+                   Variable         N            Mean         Std Dev         Minimum         Maximum
+                   ----------------------------------------------------------------------------------
+                   Quantity        36       1.5277778       0.9705996      -1.0000000       5.0000000
+                   Retail_Price    36     100.3819444      96.5124882      10.4000000     370.0000000
+                   Cost_Price      36      47.5430556      47.4593181       4.5000000     184.7500000
+                   ----------------------------------------------------------------------------------
+
+                                            Invalid case of the country key        19:57 Monday, December 14, 2026    11
+
+                                                                      C
+                                                                      u
+                                                       P         C    s
+                                                       r         u    t
+                                                       o         s    o
+                         D                             d         t    m
+                         e          C    P             u         o    e                                    R
+                         l          u    r             c         m    r                                    e
+               O         i          s    o             t         e    _               O       P            t     C
+               r         v          t    d             _         r    C               r       r            a     o
+               d         e          o    u             C         _    o         O     d       o       Q    i     s
+               e         r          m    c             a         C    n         r     e       d       u    l     t
+               r         y          e    t             t         o    t         d     r       u       a    _     _
+               _         _          r    _             e         u    i         e     _       c       n    P     P
+               D         D          _    L             g         n    n         r     T       t       t    r     r
+     O         a         a          D    i             o         t    e         _     y       _       i    i     i
+     b         t         t          o    n             r         r    n         I     p       I       t    c     c
+     s         e         e          b    e             y         y    t         D     e       D       y    e     e
+
+     8 31DEC2018 31DEC2018 1995-04-23 Sports   Running - Jogging IT Europe 1244336156 1 240500000000 -1 117.80 52.2
+     9 29DEC2018 29DEC2018 1965-08-01 Children Children Sports   BE Europe 1244319311 1 210201000000 -1  55.98 48.1
+
+                                            Invalid case of the country key        19:57 Monday, December 14, 2026    12
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          Order_type_det    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          Internet                 1        2.78             1         2.78
+                          Invalid                  3        8.33             4        11.11
+                          Phone                    6       16.67            10        27.78
+                          Retail                  26       72.22            36       100.00
+                                            Invalid case of the country key        19:57 Monday, December 14, 2026    13
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                         Customer_Country    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         AU                         4       11.11             4        11.11
+                         BE                         5       13.89             9        25.00
+                         DE                         3        8.33            12        33.33
+                         ES                         1        2.78            13        36.11
+                         FR                         3        8.33            16        44.44
+                         GB                         6       16.67            22        61.11
+                         IT                         6       16.67            28        77.78
+                         US                         8       22.22            36       100.00
+                                            Invalid case of the country key        19:57 Monday, December 14, 2026    14
+
+                                                   The FREQ Procedure
+
+                                          Order_Date    Frequency     Percent
+                                          -----------------------------------
+                                          December            15       41.67
+                                          November             4       11.11
+                                          March                3        8.33
+                                          May                  3        8.33
+                                          January              2        5.56
+                                          June                 2        5.56
+                                          September            2        5.56
+                                          April                1        2.78
+                                          August               1        2.78
+                                          February             1        2.78
+                                          July                 1        2.78
+                                          October              1        2.78
+                                            Invalid case of the country key        19:57 Monday, December 14, 2026    15
+
+                                                   The FREQ Procedure
+
+                                      Customer_Continent    Frequency     Percent
+                                      -------------------------------------------
+                                      Europe                      24       66.67
+                                      North America                8       22.22
+                                      Australia/Pacific            4       11.11
+                                            Invalid case of the country key        19:57 Monday, December 14, 2026    16
+
+                                                   The FREQ Procedure
+
+                                     Table of Customer_Continent by Order_type_det
+
+                             Customer_Continent     Order_type_det
+
+                             Frequency        |Retail  |Phone   |Invalid |Internet|  Total
+                             -----------------+--------+--------+--------+--------+
+                             Europe           |     15 |      5 |      3 |      1 |     24
+                             -----------------+--------+--------+--------+--------+
+                             North America    |      7 |      1 |      0 |      0 |      8
+                             -----------------+--------+--------+--------+--------+
+                             Australia/Pacific|      4 |      0 |      0 |      0 |      4
+                             -----------------+--------+--------+--------+--------+
+                             Total                  26        6        3        1       36
+
+                                            Invalid case of the country key        19:57 Monday, December 14, 2026    17
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : shipping_days
+
+                                                              Mean
+                                                      ------------
+                                                              3.11
+                                                      ------------
+
+                                            Invalid case of the country key        19:57 Monday, December 14, 2026    18
+
+                                                  The MEANS Procedure
+
+                                          Analysis Variable : shipping_days
+
+                                                                          N
+                            Country_Name                                Obs            Mean
+                            ---------------------------------------------------------------
+                            Belgium                                       2            2.00
+
+                            France                                        1            1.00
+
+                            Germany                                       1            5.00
+
+                            Great Britain                                 2            3.50
+
+                            Italy                                         1            4.00
+
+                            United States of America                      2            3.50
+                            ---------------------------------------------------------------
+
